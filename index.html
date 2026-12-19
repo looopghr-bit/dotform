@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An experimental image-processing studio for turning photographs into graphic structures.">
+<title>DOTFORM® — Experimental Image Systems</title>
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+<meta name="author" content="Anastasia">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DOTFORM® — Experimental Image Systems">
+<meta property="og:description" content="Turn images into halftones, dot matrices and organic patterns. Process and export your work in your browser.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DOTFORM studio with a dotted spider lily on a background of wild grasses">
+<meta name="twitter:card" content="summary_large_image">
+<!-- page-address -->
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./src/app.mjs"></script>
+</head>
+<body id="top">
+<header class="topbar"><div class="shell mast">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="wordmark">
+      <a class="studio-link" href="#top"><strong>DOTFORM<sup>®</sup></strong></a>
+      <a class="credit" href="#creator">created by Anastasia</a>
+    </span>
+    <span class="brand-caption">Experimental<br>image systems</span>
+  </div>
+  <span class="pipeline">IMAGE <span>⟶</span> PATTERN</span>
+  <nav aria-label="Studio">
+    <a class="creator-link" href="#creator">About<span> the creator</span></a>
+    <button id="theme" title="Cycle Paper, Signal and Blueprint themes">◐ <span>Paper</span></button>
+    <button class="primary" data-export>Export <span>↗</span></button>
+  </nav>
+</div></header>
+<main class="shell" id="creator" hidden>
+  <div class="creator-copy">
+    <p class="index">About the creator</p>
+    <h1 tabindex="-1">Anastasia</h1>
+    <p class="bio">I’m in the first year of my bachelor’s degree in Design at Central University.</p>
+    <a class="primary" href="#top">← Back to studio</a>
+  </div>
+  <img src="./assets/spider-lily.png" width="1024" height="768" alt="White spider lilies against a black background">
+</main>
+<main class="shell" id="studio">
+  <section class="intro" aria-labelledby="title">
+    <h1 id="title">RECONSTRUCT<br><em>the visible.</em></h1>
+    <div class="intro-note"><span class="cross" aria-hidden="true">+</span><p>An experimental tool for translating photographic information into graphic structures.</p></div>
+  </section>
+  <section class="workspace" aria-label="Image workspace">
+    <aside class="inputs" aria-label="Image inputs">
+      <h2 class="rule-title"><span>Input material</span><span>01—02</span></h2>
+      <div id="file-slots"></div>
+    </aside>
+    <section class="output" aria-label="Live preview">
+      <div class="output-top"><h2><i class="live-dot"></i> Live composition</h2><span id="dimensions"></span></div>
+      <div class="frame" id="frame">
+        <div class="viewport" id="viewport"><canvas id="art" width="1024" height="768" aria-label="Composition preview"></canvas></div>
+        <span class="plate" id="plate">FIG. 01 <b>/</b> ORGANIC SIGNAL</span>
+        <button class="frame-action" id="expand" aria-label="Expand preview" title="Expand preview">⤢</button>
+      </div>
+      <div class="output-bottom"><div class="tabs" aria-label="Preview mode"></div><div class="view-tools"><button id="pan" aria-pressed="false" title="Pan view">✥</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="fit" title="Fit to view">100%</button><button id="zoom-in" aria-label="Zoom in">+</button></div></div>
+    </section>
+    <aside class="controls" aria-label="Pattern controls">
+      <h2 class="rule-title"><span>Pattern control</span><span>03</span></h2>
+      <div id="essential"></div>
+      <a class="advanced-link" href="#parameters">Advanced parameters <span>↘</span></a>
+    </aside>
+  </section>
+  <div class="status" role="status"><span id="status"></span><span id="stats"></span><button id="guides" aria-pressed="true">Guides on</button></div>
+  <section class="library" id="library" aria-labelledby="library-title">
+    <div class="section-head"><div><span class="index">[04] STRUCTURAL SYSTEMS</span><h2 id="library-title">Pattern library</h2></div><span>05 PRESETS</span></div>
+    <div class="samples" id="samples"></div>
+  </section>
+  <section class="parameters" id="parameters" aria-labelledby="parameters-title">
+    <div class="section-head"><div><span class="index">[05] IMAGE ENGINE</span><h2 id="parameters-title">Advanced parameters</h2></div><button id="reset">Reset settings ↺</button></div>
+    <div id="groups"></div>
+  </section>
+</main>
+<footer class="shell footer" id="about"><a class="brand" href="#top"><span class="mark" aria-hidden="true"></span><strong>DOTFORM<sup>®</sup></strong></a><p>A browser-based studio for discrete image structures. Your images are processed locally.</p><a href="#top">Back to top ↑</a></footer>
+<dialog id="export-dialog"><form id="export-form">
+  <div class="dialog-head"><div><span class="index">[06] OUTPUT</span><h2>Export image</h2></div><button type="button" id="close-export" aria-label="Close export">×</button></div>
+  <label>Layer<select id="export-layer"><option>Composition</option><option>Pattern</option></select></label>
+  <label>Format<select id="export-type"><option>PNG</option><option>JPEG</option><option>WebP</option><option>SVG</option></select></label>
+  <label>Resolution<select id="resolution"><option>Original</option><option>1×</option><option>2×</option><option>4×</option><option>Custom</option></select></label>
+  <div id="custom-export" hidden>
+    <label>Lock aspect ratio<input type="checkbox" id="lock-ratio" checked></label>
+    <label>Width <input id="export-width" type="number" min="1" max="8192" value="1200"></label>
+    <label>Height <input id="export-height" type="number" min="1" max="8192" value="900"></label>
+  </div>
+  <label id="quality-row" hidden>Quality<input id="quality" type="range" min=".1" max="1" step=".01" value=".92"></label>
+  <label id="transparent-row">Transparent background<input id="transparent" type="checkbox" checked></label>
+  <p id="export-summary" aria-live="polite"></p>
+  <button id="download" class="primary">Download file <span>↓</span></button>
+</form></dialog>
+</body></html>

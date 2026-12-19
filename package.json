@@ -1,0 +1,11 @@
+{
+  "name": "dotform",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "build": "node build.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
