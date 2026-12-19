@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <rect width="48" height="48" rx="6" fill="#20221e"/>
+  <g fill="#d9ed9a" transform="rotate(-12 24 24)">
+    <g id="row"><circle cx="12" cy="12" r="3.5"/><circle cx="24" cy="12" r="3.5"/><circle cx="36" cy="12" r="3.5"/></g>
+    <use href="#row" y="12"/><use href="#row" y="24"/>
+  </g>
+</svg>
